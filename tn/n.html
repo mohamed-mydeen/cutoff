@@ -1,0 +1,1498 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All-in-One Cutoff Calculator 🚀</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg2: #111827;
+    --bg3: #1a2236;
+    --card: #131d30;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0f4ff;
+    --text2: #8b9ab8;
+    --text3: #556080;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --pink: #ec4899;
+    --orange: #f97316;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  #root { position: relative; z-index: 1; }
+  input[type=number] {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -moz-appearance: textfield;
+  }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type=number]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.2);
+  }
+  input[type=number].error {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+  }
+  select {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    width: 100%;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b9ab8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  select:focus { border-color: var(--accent); }
+  button {
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    border: none;
+    outline: none;
+    transition: all 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    width: 100%;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--bg3);
+    color: var(--text2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-secondary:hover { background: var(--bg2); color: var(--text); border-color: var(--accent); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .card-glow {
+    background: linear-gradient(135deg, rgba(108,99,255,0.06) 0%, rgba(16,185,129,0.04) 100%);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--green); }
+  .badge-yellow { background: rgba(245,158,11,0.15); color: var(--yellow); }
+  .badge-red { background: rgba(239,68,68,0.15); color: var(--red); }
+  .badge-purple { background: rgba(108,99,255,0.15); color: var(--accent2); }
+  .badge-cyan { background: rgba(6,182,212,0.15); color: var(--cyan); }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .input-group { margin-bottom: 1rem; }
+  .error-msg { color: var(--red); font-size: 0.78rem; margin-top: 0.3rem; }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+  .result-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--bg3);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-top: 0.75rem;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .animate-in { animation: fadeSlideUp 0.4s ease forwards; }
+  .animate-fade { animation: fadeIn 0.3s ease forwards; }
+  .stream-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+  .lang-toggle {
+    display: flex; background: var(--bg3); border-radius: 8px;
+    border: 1px solid var(--border2); overflow: hidden;
+  }
+  .lang-btn {
+    flex: 1; padding: 0.4rem 0.8rem;
+    font-size: 0.8rem; font-weight: 600;
+    background: transparent; color: var(--text2);
+    transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+  .tooltip {
+    position: relative;
+    display: inline-block;
+  }
+  .share-btn {
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+    color: #fff; font-size: 0.9rem; font-weight: 600;
+    padding: 0.65rem 1.25rem; border-radius: 10px;
+    display: flex; align-items: center; gap: 0.5rem;
+    flex: 1;
+  }
+  .share-btn:hover { filter: brightness(1.1); }
+  .save-btn {
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: #fff; font-size: 0.9rem; font-weight: 600;
+    padding: 0.65rem 1.25rem; border-radius: 10px;
+    display: flex; align-items: center; gap: 0.5rem;
+    flex: 1;
+  }
+  .save-btn:hover { filter: brightness(1.1); }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+  @media (max-width: 640px) {
+    .result-number { font-size: 2.5rem; }
+  }
+  .stream-option-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .stream-option-card:hover { border-color: var(--accent); background: rgba(108,99,255,0.08); }
+  .stream-option-card.selected { border-color: var(--accent); background: rgba(108,99,255,0.12); }
+  .notification {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: var(--card); border: 1px solid var(--green);
+    color: var(--green); padding: 0.8rem 1.2rem;
+    border-radius: 12px; font-size: 0.9rem; font-weight: 500;
+    z-index: 1000; animation: fadeSlideUp 0.3s ease;
+    display: flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb" style="width:400px;height:400px;background:rgba(108,99,255,0.12);top:-100px;right:-100px;"></div>
+<div class="glow-orb" style="width:300px;height:300px;background:rgba(16,185,129,0.08);bottom:100px;left:-80px;"></div>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+/* ── translations ────────────────────────────────────────── */
+const T = {
+  en: {
+    title: "All-in-One Cutoff Calculator",
+    subtitle: "TNEA • NEET • CBSE • Tamil Nadu State Board",
+    selectBoard: "Select Board",
+    selectStream: "Select Stream",
+    start: "Start Calculation",
+    boards: { tn: "Tamil Nadu State Board", cbse: "CBSE" },
+    streams: {
+      engineering: "Engineering",
+      medical: "Medical (NEET)",
+      nursing: "Nursing",
+      arts: "Arts & Science",
+      commerce: "Commerce"
+    },
+    back: "Back to Home",
+    calculate: "Calculate",
+    liveResult: "Live Result",
+    cutoffMark: "Cutoff Mark",
+    percentage: "Percentage",
+    score: "Score",
+    maths: "Mathematics", physics: "Physics", chemistry: "Chemistry",
+    biology: "Biology", total: "Total Marks", obtained: "Marks Obtained",
+    accountancy: "Accountancy", economics: "Economics", business: "Business Studies",
+    neetScore: "NEET Score",
+    outOf: "out of",
+    share: "Share Result",
+    save: "Save Result",
+    saved: "Result saved!",
+    shared: "Shared!",
+    copied: "Copied to clipboard!",
+    errorNeg: "Value cannot be negative",
+    errorMax: "Cannot exceed maximum marks",
+    errorRequired: "This field is required",
+    whatIf: "What-if Analysis",
+    whatIfHint: "Change any value above to instantly see how it affects your result.",
+    prevResult: "Previous Result",
+    excellent: "Excellent! 🎉",
+    good: "Good 👍",
+    average: "Average 📚",
+    topCollege: "Top colleges possible 🏆",
+    moderate: "Moderate chance 🎯",
+    low: "Low chance 📖",
+    eligibleCBSE: "Eligible for engineering admissions ✅",
+    formula: "Formula",
+    tnFormula: "Cutoff = Maths + Physics÷2 + Chemistry÷2",
+    cbseFormula: "Percentage = (M+P+C)÷3",
+    nursingFormula: "Cutoff = (Bio+Phy+Chem)÷3 × 100",
+    artsFormula: "Percentage = (Obtained÷Total) × 100",
+    commerceFormula: "Average = (Acc+Eco+Biz)÷3",
+  },
+  ta: {
+    title: "அனைத்து-இன்-ஒன் கட்-ஆஃப் கால்குலேட்டர்",
+    subtitle: "TNEA • NEET • CBSE • தமிழ்நாடு பாடசாலை வாரியம்",
+    selectBoard: "வாரியம் தேர்ந்தெடு",
+    selectStream: "பிரிவு தேர்ந்தெடு",
+    start: "கணக்கீடு தொடங்கு",
+    boards: { tn: "தமிழ்நாடு மாநில வாரியம்", cbse: "CBSE" },
+    streams: {
+      engineering: "பொறியியல்",
+      medical: "மருத்துவம் (NEET)",
+      nursing: "செவிலியர்",
+      arts: "கலை & அறிவியல்",
+      commerce: "வணிகம்"
+    },
+    back: "முகப்பிற்கு திரும்பு",
+    calculate: "கணக்கிடு",
+    liveResult: "நேரடி முடிவு",
+    cutoffMark: "கட்-ஆஃப் மதிப்பெண்",
+    percentage: "சதவீதம்",
+    score: "மதிப்பெண்",
+    maths: "கணிதம்", physics: "இயற்பியல்", chemistry: "வேதியியல்",
+    biology: "உயிரியல்", total: "மொத்த மதிப்பெண்கள்", obtained: "பெற்ற மதிப்பெண்கள்",
+    accountancy: "கணக்கியல்", economics: "பொருளாதாரம்", business: "வணிக ஆய்வுகள்",
+    neetScore: "NEET மதிப்பெண்",
+    outOf: "இல்",
+    share: "முடிவை பகிர்",
+    save: "முடிவை சேமி",
+    saved: "சேமிக்கப்பட்டது!",
+    shared: "பகிரப்பட்டது!",
+    copied: "நகலெடுக்கப்பட்டது!",
+    errorNeg: "மதிப்பு எதிர்மறையாக இருக்கக் கூடாது",
+    errorMax: "அதிகபட்ச மதிப்பை மீற முடியாது",
+    errorRequired: "இந்த புலம் தேவை",
+    whatIf: "என்னாகும் பகுப்பாய்வு",
+    whatIfHint: "உங்கள் முடிவை உடனடியாக பார்க்க மேலே எந்த மதிப்பையும் மாற்றவும்.",
+    prevResult: "முந்தைய முடிவு",
+    excellent: "சிறப்பு! 🎉",
+    good: "நல்லது 👍",
+    average: "சராசரி 📚",
+    topCollege: "சிறந்த கல்லூரிகள் சாத்தியம் 🏆",
+    moderate: "மிதமான வாய்ப்பு 🎯",
+    low: "குறைந்த வாய்ப்பு 📖",
+    eligibleCBSE: "பொறியியல் சேர்க்கைக்கு தகுதியானது ✅",
+    formula: "சூத்திரம்",
+    tnFormula: "கட்ஆஃப் = கணிதம் + இயற்பியல்÷2 + வேதியியல்÷2",
+    cbseFormula: "சதவீதம் = (க+இ+வே)÷3",
+    nursingFormula: "கட்ஆஃப் = (உயி+இயற்+வேதி)÷3 × 100",
+    artsFormula: "சதவீதம் = (பெற்றது÷மொத்தம்) × 100",
+    commerceFormula: "சராசரி = (கணக்+பொரு+வணி)÷3",
+  }
+};
+
+/* ── helpers ─────────────────────────────────────────────── */
+const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+const pct = (v, max) => clamp((v / max) * 100, 0, 100);
+
+function getColor(score, max) {
+  const p = (score / max) * 100;
+  if (p >= 75) return "var(--green)";
+  if (p >= 50) return "var(--yellow)";
+  return "var(--red)";
+}
+
+/* ── stream metadata ─────────────────────────────────────── */
+const STREAM_META = {
+  engineering: { icon: "⚙️", color: "#6c63ff", bg: "rgba(108,99,255,0.12)" },
+  medical:     { icon: "🏥", color: "#10b981", bg: "rgba(16,185,129,0.12)" },
+  nursing:     { icon: "💊", color: "#ec4899", bg: "rgba(236,72,153,0.12)" },
+  arts:        { icon: "🎨", color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
+  commerce:    { icon: "📊", color: "#06b6d4", bg: "rgba(6,182,212,0.12)" },
+};
+
+/* ── validate single field ───────────────────────────────── */
+function validateField(val, max, t) {
+  if (val === "" || val === undefined || val === null) return t.errorRequired;
+  const n = Number(val);
+  if (isNaN(n) || n < 0) return t.errorNeg;
+  if (n > max) return t.errorMax + ` (max: ${max})`;
+  return null;
+}
+
+/* ── InputField component ────────────────────────────────── */
+function InputField({ label, value, onChange, max = 100, t }) {
+  const [touched, setTouched] = useState(false);
+  const err = touched ? validateField(value, max, t) : null;
+  return (
+    <div className="input-group">
+      <label>{label} <span style={{color:"var(--text3)",fontSize:"0.75rem"}}>/ {max}</span></label>
+      <input
+        type="number"
+        className={err ? "error" : ""}
+        value={value}
+        min={0}
+        max={max}
+        onChange={e => onChange(e.target.value)}
+        onBlur={() => setTouched(true)}
+        placeholder={`0 – ${max}`}
+      />
+      {err && <div className="error-msg">{err}</div>}
+    </div>
+  );
+}
+
+/* ── ResultCard ──────────────────────────────────────────── */
+function ResultCard({ label, value, max, unit, badge, badgeClass, formula, formulaLabel, t }) {
+  const color = getColor(value, max);
+  const progress = pct(value, max);
+  return (
+    <div className="card-glow animate-in" style={{marginTop:"1.25rem"}}>
+      <div className="section-tag">{t.liveResult}</div>
+      <div style={{display:"flex",alignItems:"flex-end",gap:"0.5rem",flexWrap:"wrap"}}>
+        <div className="result-number" style={{color}}>{typeof value === "number" ? value.toFixed(2) : "--"}</div>
+        <div style={{color:"var(--text2)",marginBottom:"0.5rem",fontSize:"0.95rem"}}>/ {max} {unit}</div>
+      </div>
+      <div className="progress-bar">
+        <div className="progress-fill" style={{width:`${progress}%`,background:color}}></div>
+      </div>
+      <div style={{marginTop:"0.75rem",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"0.5rem"}}>
+        <span className={`badge ${badgeClass}`}>{badge}</span>
+        <span style={{fontSize:"0.78rem",color:"var(--text3)"}}>{progress.toFixed(1)}%</span>
+      </div>
+      {formula && (
+        <div style={{marginTop:"1rem",background:"var(--bg3)",borderRadius:"8px",padding:"0.75rem",fontSize:"0.8rem",color:"var(--text2)"}}>
+          <span style={{color:"var(--accent2)",fontWeight:600}}>{formulaLabel}: </span>{formula}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ── ActionButtons ───────────────────────────────────────── */
+function ActionButtons({ resultText, t, onSave }) {
+  const [notif, setNotif] = useState(null);
+  const showNotif = msg => { setNotif(msg); setTimeout(() => setNotif(null), 2200); };
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My Cutoff Result", text: resultText });
+        showNotif("✓ " + t.shared);
+      } catch {}
+    } else {
+      await navigator.clipboard.writeText(resultText);
+      showNotif("✓ " + t.copied);
+    }
+  };
+
+  return (
+    <>
+      <div style={{display:"flex",gap:"0.75rem",marginTop:"1rem",flexWrap:"wrap"}}>
+        <button className="share-btn" onClick={handleShare}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          {t.share}
+        </button>
+        <button className="save-btn" onClick={() => { onSave(); showNotif("✓ " + t.saved); }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          {t.save}
+        </button>
+      </div>
+      {notif && <div className="notification">{notif}</div>}
+    </>
+  );
+}
+
+/* ── Engineering Calculator (TN) ─────────────────────────── */
+function EngineeringTN({ t }) {
+  const [m, setM] = useState(""); const [p, setP] = useState(""); const [c, setC] = useState("");
+  const valid = m !== "" && p !== "" && c !== "" &&
+    +m >= 0 && +m <= 200 && +p >= 0 && +p <= 100 && +c >= 0 && +c <= 100;
+  const cutoff = valid ? (+m + +p / 2 + +c / 2) : null;
+  let badge = ""; let badgeClass = "";
+  if (cutoff !== null) {
+    if (cutoff >= 180) { badge = t.excellent; badgeClass = "badge-green"; }
+    else if (cutoff >= 150) { badge = t.good; badgeClass = "badge-yellow"; }
+    else { badge = t.average; badgeClass = "badge-red"; }
+  }
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "TNEA Engineering", result: cutoff, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <InputField label={t.maths} value={m} onChange={setM} max={200} t={t} />
+      <InputField label={t.physics} value={p} onChange={setP} max={100} t={t} />
+      <InputField label={t.chemistry} value={c} onChange={setC} max={100} t={t} />
+      {valid && (
+        <>
+          <ResultCard label={t.cutoffMark} value={cutoff} max={200} unit="" badge={badge} badgeClass={badgeClass}
+            formula={t.tnFormula} formulaLabel={t.formula} t={t} />
+          <ActionButtons resultText={`TNEA Cutoff: ${cutoff?.toFixed(2)}/200 — ${badge}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Engineering Calculator (CBSE) ──────────────────────── */
+function EngineeringCBSE({ t }) {
+  const [m, setM] = useState(""); const [p, setP] = useState(""); const [c, setC] = useState("");
+  const valid = m !== "" && p !== "" && c !== "" && +m >= 0 && +m <= 100 && +p >= 0 && +p <= 100 && +c >= 0 && +c <= 100;
+  const pctVal = valid ? ((+m + +p + +c) / 300) * 100 : null;
+  let badge = ""; let badgeClass = "";
+  if (pctVal !== null) { badge = t.eligibleCBSE; badgeClass = pctVal >= 45 ? "badge-green" : "badge-red"; }
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "CBSE Engineering", result: pctVal, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <InputField label={t.maths} value={m} onChange={setM} max={100} t={t} />
+      <InputField label={t.physics} value={p} onChange={setP} max={100} t={t} />
+      <InputField label={t.chemistry} value={c} onChange={setC} max={100} t={t} />
+      {valid && (
+        <>
+          <ResultCard label={t.percentage} value={pctVal} max={100} unit="%" badge={badge} badgeClass={badgeClass}
+            formula={t.cbseFormula} formulaLabel={t.formula} t={t} />
+          <ActionButtons resultText={`CBSE Engineering: ${pctVal?.toFixed(2)}% — ${pctVal >= 45 ? "Eligible" : "Not Eligible"}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Medical (NEET) ─────────────────────────────────────── */
+function MedicalNEET({ t }) {
+  const [score, setScore] = useState("");
+  const valid = score !== "" && +score >= 0 && +score <= 720;
+  const n = +score;
+  let badge = ""; let badgeClass = "";
+  if (valid) {
+    if (n > 600) { badge = t.topCollege; badgeClass = "badge-green"; }
+    else if (n >= 400) { badge = t.moderate; badgeClass = "badge-yellow"; }
+    else { badge = t.low; badgeClass = "badge-red"; }
+  }
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "NEET Medical", result: n, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <InputField label={t.neetScore} value={score} onChange={setScore} max={720} t={t} />
+      {valid && (
+        <>
+          <ResultCard label={t.score} value={n} max={720} unit="" badge={badge} badgeClass={badgeClass} t={t} />
+          <ActionButtons resultText={`NEET Score: ${n}/720 — ${badge}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Nursing ─────────────────────────────────────────────── */
+function Nursing({ t }) {
+  const [bio, setBio] = useState(""); const [phy, setPhy] = useState(""); const [chem, setChem] = useState("");
+  const valid = bio !== "" && phy !== "" && chem !== "" && +bio >= 0 && +bio <= 100 && +phy >= 0 && +phy <= 100 && +chem >= 0 && +chem <= 100;
+  const cutoff = valid ? ((+bio + +phy + +chem) / 3) : null;
+  let badge = ""; let badgeClass = "";
+  if (cutoff !== null) {
+    if (cutoff >= 75) { badge = t.excellent; badgeClass = "badge-green"; }
+    else if (cutoff >= 50) { badge = t.good; badgeClass = "badge-yellow"; }
+    else { badge = t.average; badgeClass = "badge-red"; }
+  }
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "Nursing", result: cutoff, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <InputField label={t.biology} value={bio} onChange={setBio} max={100} t={t} />
+      <InputField label={t.physics} value={phy} onChange={setPhy} max={100} t={t} />
+      <InputField label={t.chemistry} value={chem} onChange={setChem} max={100} t={t} />
+      {valid && (
+        <>
+          <ResultCard label={t.cutoffMark} value={cutoff} max={100} unit="%" badge={badge} badgeClass={badgeClass}
+            formula={t.nursingFormula} formulaLabel={t.formula} t={t} />
+          <ActionButtons resultText={`Nursing Cutoff: ${cutoff?.toFixed(2)}% — ${badge}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Arts & Science ─────────────────────────────────────── */
+function Arts({ t }) {
+  const [total, setTotal] = useState(""); const [obtained, setObtained] = useState("");
+  const valid = total !== "" && obtained !== "" && +total > 0 && +obtained >= 0 && +obtained <= +total;
+  const pctVal = valid ? ((+obtained / +total) * 100) : null;
+  let badge = ""; let badgeClass = "";
+  if (pctVal !== null) {
+    if (pctVal >= 75) { badge = t.excellent; badgeClass = "badge-green"; }
+    else if (pctVal >= 50) { badge = t.good; badgeClass = "badge-yellow"; }
+    else { badge = t.average; badgeClass = "badge-red"; }
+  }
+  const obtainedErr = obtained !== "" && total !== "" && +obtained > +total ? t.errorMax : null;
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "Arts & Science", result: pctVal, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <div className="input-group">
+        <label>{t.total}</label>
+        <input type="number" value={total} min={1} onChange={e => setTotal(e.target.value)} placeholder="e.g. 600" style={{background:"var(--bg3)",border:"1px solid var(--border2)",color:"var(--text)",fontFamily:"'Space Grotesk',sans-serif",fontSize:"1rem",padding:"0.75rem 1rem",borderRadius:"10px",width:"100%",outline:"none"}} />
+      </div>
+      <div className="input-group">
+        <label>{t.obtained}</label>
+        <input type="number" className={obtainedErr ? "error" : ""} value={obtained} min={0} max={+total || 99999}
+          onChange={e => setObtained(e.target.value)} placeholder="e.g. 520"
+          style={{background:"var(--bg3)",border:`1px solid ${obtainedErr?"var(--red)":"var(--border2)"}`,color:"var(--text)",fontFamily:"'Space Grotesk',sans-serif",fontSize:"1rem",padding:"0.75rem 1rem",borderRadius:"10px",width:"100%",outline:"none"}} />
+        {obtainedErr && <div className="error-msg">{obtainedErr}</div>}
+      </div>
+      {valid && (
+        <>
+          <ResultCard label={t.percentage} value={pctVal} max={100} unit="%" badge={badge} badgeClass={badgeClass}
+            formula={t.artsFormula} formulaLabel={t.formula} t={t} />
+          <ActionButtons resultText={`Arts & Science: ${pctVal?.toFixed(2)}% — ${badge}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Commerce ────────────────────────────────────────────── */
+function Commerce({ t }) {
+  const [acc, setAcc] = useState(""); const [eco, setEco] = useState(""); const [biz, setBiz] = useState("");
+  const valid = acc !== "" && eco !== "" && biz !== "" && +acc >= 0 && +acc <= 100 && +eco >= 0 && +eco <= 100 && +biz >= 0 && +biz <= 100;
+  const avg = valid ? ((+acc + +eco + +biz) / 3) : null;
+  let badge = ""; let badgeClass = "";
+  if (avg !== null) {
+    if (avg >= 75) { badge = t.excellent; badgeClass = "badge-green"; }
+    else if (avg >= 50) { badge = t.good; badgeClass = "badge-yellow"; }
+    else { badge = t.average; badgeClass = "badge-red"; }
+  }
+  const saveResult = () => localStorage.setItem("cutoff_last", JSON.stringify({ type: "Commerce", result: avg, date: new Date().toLocaleString() }));
+  return (
+    <div className="animate-in">
+      <InputField label={t.accountancy} value={acc} onChange={setAcc} max={100} t={t} />
+      <InputField label={t.economics} value={eco} onChange={setEco} max={100} t={t} />
+      <InputField label={t.business} value={biz} onChange={setBiz} max={100} t={t} />
+      {valid && (
+        <>
+          <ResultCard label={t.percentage} value={avg} max={100} unit="%" badge={badge} badgeClass={badgeClass}
+            formula={t.commerceFormula} formulaLabel={t.formula} t={t} />
+          <ActionButtons resultText={`Commerce Average: ${avg?.toFixed(2)}% — ${badge}`} t={t} onSave={saveResult} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+function Header({ lang, setLang, t }) {
+  return (
+    <header style={{padding:"1rem 1.25rem",display:"flex",alignItems:"center",justifyContent:"space-between",borderBottom:"1px solid var(--border)",background:"rgba(10,15,30,0.8)",backdropFilter:"blur(16px)",position:"sticky",top:0,zIndex:100}}>
+      <div style={{display:"flex",alignItems:"center",gap:"0.6rem"}}>
+        <div style={{width:32,height:32,borderRadius:8,background:"linear-gradient(135deg,#6c63ff,#8b5cf6)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1rem"}}>🚀</div>
+        <span style={{fontFamily:"'Outfit',sans-serif",fontWeight:700,fontSize:"0.95rem",letterSpacing:"-0.01em"}}>Cutoff Calc</span>
+      </div>
+      <div className="lang-toggle">
+        <button className={`lang-btn ${lang==="en"?"active":""}`} onClick={() => setLang("en")}>EN</button>
+        <button className={`lang-btn ${lang==="ta"?"active":""}`} onClick={() => setLang("ta")}>தமிழ்</button>
+      </div>
+    </header>
+  );
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+function Footer({ t }) {
+  return (
+    <footer style={{textAlign:"center",padding:"2rem 1rem",color:"var(--text3)",fontSize:"0.8rem",borderTop:"1px solid var(--border)",marginTop:"3rem"}}>
+      <div>Built for students across India 🇮🇳</div>
+      <div style={{marginTop:"0.3rem",color:"var(--text3)"}}>TNEA • NEET • CBSE • Tamil Nadu State Board</div>
+    </footer>
+  );
+}
+
+/* ── PrevResult ──────────────────────────────────────────── */
+function PrevResult({ t }) {
+  const data = JSON.parse(localStorage.getItem("cutoff_last") || "null");
+  if (!data) return null;
+  return (
+    <div className="card" style={{marginBottom:"1.5rem",background:"rgba(108,99,255,0.06)",border:"1px solid rgba(108,99,255,0.2)"}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"0.5rem"}}>
+        <span className="section-tag">{t.prevResult}</span>
+        <button onClick={() => { localStorage.removeItem("cutoff_last"); window.location.reload(); }}
+          style={{background:"none",color:"var(--text3)",fontSize:"0.75rem",cursor:"pointer"}}>✕</button>
+      </div>
+      <div style={{fontSize:"0.9rem"}}>
+        <span style={{color:"var(--accent2)",fontWeight:600}}>{data.type}:</span>{" "}
+        <span style={{fontWeight:700}}>{typeof data.result === "number" ? data.result.toFixed(2) : "--"}</span>
+        <span style={{color:"var(--text3)",marginLeft:"0.5rem",fontSize:"0.8rem"}}>{data.date}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ── Home Screen ─────────────────────────────────────────── */
+function Home({ onStart, t }) {
+  const [board, setBoard] = useState("");
+  const [stream, setStream] = useState("");
+  const streams = ["engineering","medical","nursing","arts","commerce"];
+  const canStart = board && stream;
+
+  return (
+    <div style={{maxWidth:480,margin:"0 auto",padding:"1.5rem 1rem"}}>
+      <PrevResult t={t} />
+
+      {/* Hero */}
+      <div style={{textAlign:"center",marginBottom:"2rem",animation:"fadeSlideUp 0.5s ease"}}>
+        <div style={{fontSize:"3.5rem",marginBottom:"1rem"}}>🚀</div>
+        <h1 style={{fontFamily:"'Outfit',sans-serif",fontWeight:800,fontSize:"clamp(1.5rem,5vw,2rem)",lineHeight:1.2,letterSpacing:"-0.02em",marginBottom:"0.5rem"}}>
+          {t.title}
+        </h1>
+        <p style={{color:"var(--text2)",fontSize:"0.9rem"}}>{t.subtitle}</p>
+      </div>
+
+      {/* Board Select */}
+      <div className="card" style={{marginBottom:"1rem"}}>
+        <div className="section-tag">{t.selectBoard}</div>
+        <select value={board} onChange={e => { setBoard(e.target.value); setStream(""); }}>
+          <option value="">— {t.selectBoard} —</option>
+          <option value="tn">{t.boards.tn}</option>
+          <option value="cbse">{t.boards.cbse}</option>
+        </select>
+      </div>
+
+      {/* Stream Cards */}
+      {board && (
+        <div className="animate-fade" style={{marginBottom:"1.25rem"}}>
+          <div className="card" style={{padding:"1rem"}}>
+            <div className="section-tag" style={{marginBottom:"0.75rem"}}>{t.selectStream}</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(130px,1fr))",gap:"0.6rem"}}>
+              {streams.map(s => {
+                const meta = STREAM_META[s];
+                return (
+                  <div key={s} className={`stream-option-card ${stream===s?"selected":""}`}
+                    onClick={() => setStream(s)}
+                    style={stream===s ? {borderColor:meta.color,background:meta.bg} : {}}>
+                    <div style={{fontSize:"1.6rem",marginBottom:"0.4rem"}}>{meta.icon}</div>
+                    <div style={{fontSize:"0.8rem",fontWeight:600,color:stream===s?meta.color:"var(--text2)"}}>{t.streams[s]}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Start Button */}
+      <button className="btn-primary" disabled={!canStart}
+        style={{opacity: canStart ? 1 : 0.4, cursor: canStart ? "pointer" : "not-allowed"}}
+        onClick={() => canStart && onStart(board, stream)}>
+        {t.start} →
+      </button>
+
+      {/* Info chips */}
+      <div style={{display:"flex",flexWrap:"wrap",gap:"0.5rem",marginTop:"1.5rem",justifyContent:"center"}}>
+        {["Live Calculation","What-if Analysis","Tamil / English","Save & Share"].map(f => (
+          <span key={f} className="badge badge-purple" style={{fontSize:"0.72rem"}}>{f}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Calculator Screen ───────────────────────────────────── */
+function Calculator({ board, stream, onBack, t }) {
+  const meta = STREAM_META[stream];
+  const boards = { tn: t.boards.tn, cbse: t.boards.cbse };
+
+  const renderCalc = () => {
+    if (stream === "engineering") {
+      return board === "tn" ? <EngineeringTN t={t} /> : <EngineeringCBSE t={t} />;
+    }
+    if (stream === "medical") return <MedicalNEET t={t} />;
+    if (stream === "nursing") return <Nursing t={t} />;
+    if (stream === "arts")    return <Arts t={t} />;
+    if (stream === "commerce") return <Commerce t={t} />;
+    return null;
+  };
+
+  return (
+    <div style={{maxWidth:520,margin:"0 auto",padding:"1.5rem 1rem"}}>
+      {/* Back button */}
+      <button className="btn-secondary" onClick={onBack} style={{marginBottom:"1.25rem"}}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"/></svg>
+        {t.back}
+      </button>
+
+      {/* Card header */}
+      <div className="card" style={{marginBottom:"1.25rem"}}>
+        <div style={{display:"flex",alignItems:"center",gap:"1rem"}}>
+          <div className="stream-icon" style={{background:meta.bg}}>
+            <span>{meta.icon}</span>
+          </div>
+          <div>
+            <div className="section-tag">{boards[board]}</div>
+            <h2 style={{fontFamily:"'Outfit',sans-serif",fontWeight:700,fontSize:"1.3rem",letterSpacing:"-0.01em"}}>{t.streams[stream]}</h2>
+          </div>
+        </div>
+
+        <div className="divider" />
+
+        {/* What-if hint */}
+        <div style={{background:"var(--bg3)",borderRadius:"8px",padding:"0.65rem 0.85rem",fontSize:"0.8rem",color:"var(--text2)",display:"flex",gap:"0.5rem",alignItems:"flex-start"}}>
+          <span style={{fontSize:"0.9rem"}}>💡</span>
+          <div><strong style={{color:"var(--accent2)"}}>{t.whatIf}:</strong> {t.whatIfHint}</div>
+        </div>
+      </div>
+
+      {/* Calculator */}
+      <div className="card">
+        {renderCalc()}
+      </div>
+    </div>
+  );
+}
+
+/* ── App ─────────────────────────────────────────────────── */
+function App() {
+  const [lang, setLang] = useState(() => localStorage.getItem("cutoff_lang") || "en");
+  const [screen, setScreen] = useState("home");
+  const [board, setBoard] = useState("");
+  const [stream, setStream] = useState("");
+
+  const t = T[lang];
+
+  useEffect(() => { localStorage.setItem("cutoff_lang", lang); }, [lang]);
+
+  const handleStart = (b, s) => { setBoard(b); setStream(s); setScreen("calc"); };
+  const handleBack = () => setScreen("home");
+
+  return (
+    <>
+      <Header lang={lang} setLang={setLang} t={t} />
+      <main>
+        {screen === "home"
+          ? <Home onStart={handleStart} t={t} />
+          : <Calculator board={board} stream={stream} onBack={handleBack} t={t} />
+        }
+      </main>
+      <Footer t={t} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All-in-One Cutoff Calculator 🚀</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#080d1a;--bg2:#0f1728;--bg3:#161f33;--card:#111928;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#eef2ff;--text2:#7f8fb5;--text3:#485470;--accent:#5b6ef5;--accent2:#a5b4fc;--green:#22c55e;--yellow:#eab308;--red:#f43f5e;--cyan:#22d3ee;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+.bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(91,110,245,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(91,110,245,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.glow-orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+#root{position:relative;z-index:1;}
+input[type=number]{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;padding:.75rem 1rem;border-radius:10px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s;-moz-appearance:textfield;}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;}
+input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,110,245,0.18);}
+input[type=number].err{border-color:var(--red);box-shadow:0 0 0 3px rgba(244,63,94,0.13);}
+select{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;padding:.85rem 1rem;border-radius:10px;width:100%;outline:none;cursor:pointer;transition:border-color .2s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237f8fb5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;}
+select:focus{border-color:var(--accent);}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;border:none;outline:none;transition:all .2s;}
+button:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#818cf8);color:#fff;font-size:1rem;font-weight:600;padding:.9rem 2rem;border-radius:12px;width:100%;letter-spacing:.02em;}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-secondary{background:var(--bg3);color:var(--text2);font-size:.875rem;font-weight:500;padding:.6rem 1.1rem;border-radius:10px;border:1px solid var(--border2);display:flex;align-items:center;gap:.4rem;}
+.btn-secondary:hover{background:var(--bg2);color:var(--text);border-color:var(--accent);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;}
+.card-glow{background:linear-gradient(135deg,rgba(91,110,245,.06) 0%,rgba(34,197,94,.035) 100%);border:1px solid rgba(91,110,245,.22);border-radius:16px;padding:1.5rem;}
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .75rem;border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.03em;}
+.badge-green{background:rgba(34,197,94,.14);color:var(--green);}
+.badge-yellow{background:rgba(234,179,8,.14);color:var(--yellow);}
+.badge-red{background:rgba(244,63,94,.14);color:var(--red);}
+.badge-purple{background:rgba(91,110,245,.15);color:var(--accent2);}
+.badge-cyan{background:rgba(34,211,238,.13);color:var(--cyan);}
+label{display:block;font-size:.83rem;font-weight:500;color:var(--text2);margin-bottom:.38rem;letter-spacing:.02em;}
+.ig{margin-bottom:.9rem;}
+.errmsg{color:var(--red);font-size:.76rem;margin-top:.28rem;}
+.stag{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:.45rem;}
+.rnum{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;line-height:1;}
+.pbar{height:8px;background:var(--bg3);border-radius:100px;overflow:hidden;margin-top:.7rem;}
+.pfill{height:100%;border-radius:100px;transition:width .55s cubic-bezier(.34,1.56,.64,1);}
+@keyframes fsu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.ain{animation:fsu .38s ease forwards;}
+.afi{animation:fi .28s ease forwards;}
+.si{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.divider{height:1px;background:var(--border);margin:1.2rem 0;}
+.ltog{display:flex;background:var(--bg3);border-radius:8px;border:1px solid var(--border2);overflow:hidden;}
+.lbtn{flex:1;padding:.38rem .75rem;font-size:.78rem;font-weight:600;background:transparent;color:var(--text2);transition:all .2s;}
+.lbtn.active{background:var(--accent);color:#fff;}
+.sbtn{background:linear-gradient(135deg,var(--cyan),var(--accent));color:#fff;font-size:.875rem;font-weight:600;padding:.62rem 1.1rem;border-radius:10px;display:flex;align-items:center;gap:.45rem;flex:1;}
+.savebtn{background:linear-gradient(135deg,var(--green),var(--cyan));color:#fff;font-size:.875rem;font-weight:600;padding:.62rem 1.1rem;border-radius:10px;display:flex;align-items:center;gap:.45rem;flex:1;}
+.sbtn:hover,.savebtn:hover{filter:brightness(1.1);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px;}
+@media(max-width:540px){.rnum{font-size:2.4rem;}}
+.socard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:.9rem;cursor:pointer;transition:all .2s;text-align:center;}
+.socard:hover{border-color:var(--accent);background:rgba(91,110,245,.07);}
+.socard.sel{border-color:var(--accent);background:rgba(91,110,245,.11);}
+.notif{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--card);border:1px solid var(--green);color:var(--green);padding:.75rem 1.1rem;border-radius:12px;font-size:.88rem;font-weight:500;z-index:1000;animation:fsu .28s ease;display:flex;align-items:center;gap:.45rem;box-shadow:0 4px 24px rgba(0,0,0,.45);}
+.toggle-pill{display:flex;background:var(--bg3);border-radius:100px;border:1px solid var(--border2);padding:3px;gap:3px;}
+.tpbtn{flex:1;padding:.32rem .85rem;font-size:.78rem;font-weight:600;border-radius:100px;background:transparent;color:var(--text2);transition:all .2s;}
+.tpbtn.active{background:var(--accent);color:#fff;}
+.formula-box{margin-top:.9rem;background:var(--bg3);border-radius:9px;padding:.7rem .9rem;font-size:.78rem;color:var(--text2);border-left:3px solid var(--accent);}
+.breakdown-row{display:flex;justify-content:space-between;align-items:center;padding:.28rem 0;border-bottom:1px solid var(--border);font-size:.83rem;}
+.breakdown-row:last-child{border-bottom:none;}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb" style="width:450px;height:450px;background:rgba(91,110,245,0.1);top:-130px;right:-120px;"></div>
+<div class="glow-orb" style="width:320px;height:320px;background:rgba(34,197,94,0.07);bottom:80px;left:-90px;"></div>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const T = {
+  en: {
+    appName:"Cutoff Calc",
+    title:"All-in-One Cutoff Calculator",
+    subtitle:"TNEA • NEET • CBSE • Tamil Nadu State Board",
+    selectBoard:"Select Board",selectStream:"Select Stream",
+    start:"Start Calculation",
+    boards:{tn:"Tamil Nadu State Board",cbse:"CBSE"},
+    streams:{engineering:"Engineering",medical:"Medical (NEET)",nursing:"Nursing",arts:"Arts & Science",commerce:"Commerce"},
+    back:"Back to Home",liveResult:"Live Result",
+    cutoffMark:"Cutoff Mark",percentage:"Percentage",score:"Score",average:"Average",
+    maths:"Mathematics",physics:"Physics",chemistry:"Chemistry",
+    biology:"Biology",total:"Total Marks",obtained:"Marks Obtained",
+    accountancy:"Accountancy",economics:"Economics",business:"Business Studies",
+    neetScore:"NEET Score (out of 720)",
+    share:"Share",save:"Save",saved:"Saved ✓",shared:"Shared!",copied:"Copied!",
+    eNeg:"Cannot be negative",eMax:"Exceeds max marks",eReq:"Required",
+    whatIf:"What-if",whatIfHint:"Change any value — result updates instantly.",
+    prevResult:"Last Saved",
+    excellent:"Excellent 🎉",good:"Good 👍",avg:"Average 📚",
+    topCollege:"Top colleges possible 🏆",moderate:"Moderate chance 🎯",low:"Low chance 📖",
+    eligible:"Eligible ✅",notEligible:"Below cutoff ❌",
+    formula:"Formula",
+    tnFormula:"Cutoff = Maths + Physics÷2 + Chemistry÷2  (Max 200)",
+    cbseFormula:"Percentage = (Maths + Physics + Chemistry) ÷ 300 × 100",
+    nursingStd:"Percentage = (Biology + Physics + Chemistry) ÷ 300 × 100",
+    nursingWt:"Cutoff = Biology×0.5 + Physics×0.25 + Chemistry×0.25",
+    artsFormula:"Percentage = (Obtained ÷ Total) × 100",
+    commerceFormula:"Average = (Accountancy + Economics + Business) ÷ 3",
+    overallFormula:"Percentage = (Obtained ÷ Maximum) × 100",
+    breakdown:"Breakdown",
+    stdMode:"Standard",wtMode:"Weighted (Bio 50%)",
+    overallPct:"12th Overall % Calculator",
+    overallObtained:"Total Marks Obtained",overallMax:"Maximum Marks",
+    modeLabel:"Nursing Mode",
+    features:["Live Calculation","What-if Analysis","Tamil / English","Save & Share","Weighted Nursing"],
+  },
+  ta: {
+    appName:"கட்-ஆஃப் கால்குலேட்டர்",
+    title:"அனைத்து-இன்-ஒன் கட்-ஆஃப் கால்குலேட்டர்",
+    subtitle:"TNEA • NEET • CBSE • தமிழ்நாடு மாநில வாரியம்",
+    selectBoard:"வாரியம் தேர்க",selectStream:"பிரிவு தேர்க",
+    start:"கணக்கீடு தொடங்கு",
+    boards:{tn:"தமிழ்நாடு மாநில வாரியம்",cbse:"CBSE"},
+    streams:{engineering:"பொறியியல்",medical:"மருத்துவம் (NEET)",nursing:"செவிலியர்",arts:"கலை & அறிவியல்",commerce:"வணிகம்"},
+    back:"முகப்பிற்கு திரும்பு",liveResult:"நேரடி முடிவு",
+    cutoffMark:"கட்-ஆஃப்",percentage:"சதவீதம்",score:"மதிப்பெண்",average:"சராசரி",
+    maths:"கணிதம்",physics:"இயற்பியல்",chemistry:"வேதியியல்",
+    biology:"உயிரியல்",total:"மொத்த மதிப்பெண்",obtained:"பெற்ற மதிப்பெண்",
+    accountancy:"கணக்கியல்",economics:"பொருளாதாரம்",business:"வணிக ஆய்வுகள்",
+    neetScore:"NEET மதிப்பெண் (720 இல்)",
+    share:"பகிர்",save:"சேமி",saved:"சேமிக்கப்பட்டது ✓",shared:"பகிரப்பட்டது!",copied:"நகலெடுக்கப்பட்டது!",
+    eNeg:"எதிர்மறை மதிப்பு வேண்டாம்",eMax:"அதிகபட்சத்தை மீறியது",eReq:"தேவை",
+    whatIf:"என்னாகும்",whatIfHint:"மேலே எந்த மதிப்பையும் மாற்றவும் — முடிவு உடனே மாறும்.",
+    prevResult:"கடைசி சேமிப்பு",
+    excellent:"சிறப்பு 🎉",good:"நல்லது 👍",avg:"சராசரி 📚",
+    topCollege:"சிறந்த கல்லூரிகள் சாத்தியம் 🏆",moderate:"மிதமான வாய்ப்பு 🎯",low:"குறைந்த வாய்ப்பு 📖",
+    eligible:"தகுதியானது ✅",notEligible:"தகுதியற்றது ❌",
+    formula:"சூத்திரம்",
+    tnFormula:"கட்ஆஃப் = கணிதம் + இயற்பியல்÷2 + வேதியியல்÷2  (அதிகபட்சம் 200)",
+    cbseFormula:"சதவீதம் = (க + இ + வே) ÷ 300 × 100",
+    nursingStd:"சதவீதம் = (உயி + இயற் + வேதி) ÷ 300 × 100",
+    nursingWt:"கட்ஆஃப் = உயி×0.5 + இயற்×0.25 + வேதி×0.25",
+    artsFormula:"சதவீதம் = (பெற்றது ÷ மொத்தம்) × 100",
+    commerceFormula:"சராசரி = (கணக் + பொரு + வணி) ÷ 3",
+    overallFormula:"சதவீதம் = (பெற்றது ÷ அதிகபட்சம்) × 100",
+    breakdown:"விவரம்",
+    stdMode:"நிலையான",wtMode:"எடையிட்ட (உயி 50%)",
+    overallPct:"12ஆம் வகுப்பு மொத்த % கணக்கி",
+    overallObtained:"மொத்த பெற்ற மதிப்பெண்",overallMax:"அதிகபட்ச மதிப்பெண்",
+    modeLabel:"செவிலியர் முறை",
+    features:["நேரடி கணக்கீடு","என்னாகும் பகுப்பாய்வு","தமிழ் / ஆங்கிலம்","சேமி & பகிர்","எடையிட்ட செவிலியர்"],
+  }
+};
+
+const META = {
+  engineering:{icon:"⚙️",color:"#5b6ef5",bg:"rgba(91,110,245,0.11)"},
+  medical:    {icon:"🏥",color:"#22c55e",bg:"rgba(34,197,94,0.10)"},
+  nursing:    {icon:"💊",color:"#e879f9",bg:"rgba(232,121,249,0.10)"},
+  arts:       {icon:"🎨",color:"#eab308",bg:"rgba(234,179,8,0.10)"},
+  commerce:   {icon:"📊",color:"#22d3ee",bg:"rgba(34,211,238,0.10)"},
+};
+
+const clamp=(v,mn,mx)=>Math.min(Math.max(v,mn),mx);
+const pct=(v,mx)=>clamp((v/mx)*100,0,100);
+function getColor(v,mx){const p=(v/mx)*100;if(p>=75)return"var(--green)";if(p>=50)return"var(--yellow)";return"var(--red)";}
+function getBadge(pctValue,t){if(pctValue>=75)return[t.excellent,"badge-green"];if(pctValue>=50)return[t.good,"badge-yellow"];return[t.avg,"badge-red"];}
+function validateField(val,max,t){
+  if(val===""||val===undefined||val===null)return t.eReq;
+  const n=Number(val);
+  if(isNaN(n)||n<0)return t.eNeg;
+  if(n>max)return t.eMax+" (max "+max+")";
+  return null;
+}
+
+function InputField({label,value,onChange,max=100,t,hint}){
+  const[touched,setTouched]=useState(false);
+  const err=touched?validateField(value,max,t):null;
+  return(
+    <div className="ig">
+      <label>
+        {label}
+        <span style={{color:"var(--text3)",fontSize:".73rem"}}> / {max}</span>
+        {hint&&<span style={{color:"var(--accent2)",fontSize:".73rem",marginLeft:".4rem"}}>{hint}</span>}
+      </label>
+      <input type="number" className={err?"err":""} value={value} min={0} max={max}
+        onChange={e=>onChange(e.target.value)} onBlur={()=>setTouched(true)} placeholder={"0 – "+max}/>
+      {err&&<div className="errmsg">{err}</div>}
+    </div>
+  );
+}
+
+function BRow({label,value,contrib}){
+  return(
+    <div className="breakdown-row">
+      <span style={{color:"var(--text2)"}}>{label}</span>
+      <span>{value}{contrib!==undefined&&<span style={{color:"var(--accent2)",fontSize:".75rem"}}> → {contrib}</span>}</span>
+    </div>
+  );
+}
+
+function ResultCard({value,max,unit,badge,badgeClass,formula,formulaLabel,children,t}){
+  const color=getColor(value,max);
+  const progress=pct(value,max);
+  return(
+    <div className="card-glow ain" style={{marginTop:"1.1rem"}}>
+      <div className="stag">{t.liveResult}</div>
+      <div style={{display:"flex",alignItems:"flex-end",gap:".45rem",flexWrap:"wrap"}}>
+        <div className="rnum" style={{color}}>{value.toFixed(2)}</div>
+        <div style={{color:"var(--text2)",marginBottom:".45rem",fontSize:".9rem"}}>/ {max} {unit}</div>
+      </div>
+      <div className="pbar"><div className="pfill" style={{width:progress+"%",background:color}}/></div>
+      <div style={{marginTop:".65rem",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:".4rem"}}>
+        <span className={"badge "+badgeClass}>{badge}</span>
+        <span style={{fontSize:".75rem",color:"var(--text3)"}}>{progress.toFixed(1)}%</span>
+      </div>
+      {children&&<div style={{marginTop:".85rem"}}>{children}</div>}
+      {formula&&<div className="formula-box"><span style={{color:"var(--accent2)",fontWeight:600}}>{formulaLabel}: </span>{formula}</div>}
+    </div>
+  );
+}
+
+function ActionButtons({resultText,t,onSave}){
+  const[notif,setNotif]=useState(null);
+  const show=msg=>{setNotif(msg);setTimeout(()=>setNotif(null),2000);};
+  const handleShare=async()=>{
+    if(navigator.share){try{await navigator.share({title:"My Cutoff Result",text:resultText});show("✓ "+t.shared);}catch(e){}}
+    else{try{await navigator.clipboard.writeText(resultText);show("✓ "+t.copied);}catch(e){}}
+  };
+  return(
+    <>
+      <div style={{display:"flex",gap:".65rem",marginTop:".9rem",flexWrap:"wrap"}}>
+        <button className="sbtn" onClick={handleShare}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          {t.share}
+        </button>
+        <button className="savebtn" onClick={()=>{onSave();show("✓ "+t.saved);}}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          {t.save}
+        </button>
+      </div>
+      {notif&&<div className="notif">{notif}</div>}
+    </>
+  );
+}
+
+/* ── ENGINEERING TN: Cutoff = Maths + Phy/2 + Chem/2 (max 200) ── */
+function EngineeringTN({t}){
+  const[m,setM]=useState("");const[p,setP]=useState("");const[c,setC]=useState("");
+  const valid=m!==""&&p!==""&&c!==""&&+m>=0&&+m<=200&&+p>=0&&+p<=100&&+c>=0&&+c<=100;
+  const cutoff=valid?(+m+(+p/2)+(+c/2)):null;
+  const[badge,bc]=cutoff!==null?getBadge((cutoff/200)*100,t):["",""];
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"TNEA Engineering",result:cutoff,date:new Date().toLocaleString()}));
+  return(
+    <div className="ain">
+      <InputField label={t.maths} value={m} onChange={setM} max={200} t={t}/>
+      <InputField label={t.physics} value={p} onChange={setP} max={100} t={t}/>
+      <InputField label={t.chemistry} value={c} onChange={setC} max={100} t={t}/>
+      {valid&&cutoff!==null&&(
+        <>
+          <ResultCard value={cutoff} max={200} unit="" badge={badge} badgeClass={bc} formula={t.tnFormula} formulaLabel={t.formula} t={t}>
+            <div className="stag" style={{marginBottom:".45rem"}}>{t.breakdown}</div>
+            <BRow label={t.maths} value={m+"/200"} contrib={+m}/>
+            <BRow label={t.physics+" ÷2"} value={p+"/100"} contrib={(+p/2).toFixed(1)}/>
+            <BRow label={t.chemistry+" ÷2"} value={c+"/100"} contrib={(+c/2).toFixed(1)}/>
+          </ResultCard>
+          <ActionButtons resultText={"TNEA Engineering Cutoff: "+cutoff.toFixed(2)+"/200 — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── ENGINEERING CBSE: Percentage = (M+P+C)/300×100 ── */
+function EngineeringCBSE({t}){
+  const[m,setM]=useState("");const[p,setP]=useState("");const[c,setC]=useState("");
+  const valid=m!==""&&p!==""&&c!==""&&+m>=0&&+m<=100&&+p>=0&&+p<=100&&+c>=0&&+c<=100;
+  const pctVal=valid?((+m+ +p+ +c)/300)*100:null;
+  const eligible=pctVal!==null&&pctVal>=45;
+  const badge=pctVal!==null?(eligible?t.eligible:t.notEligible):"";
+  const bc=pctVal!==null?(eligible?"badge-green":"badge-red"):"";
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"CBSE Engineering",result:pctVal,date:new Date().toLocaleString()}));
+  return(
+    <div className="ain">
+      <InputField label={t.maths} value={m} onChange={setM} max={100} t={t}/>
+      <InputField label={t.physics} value={p} onChange={setP} max={100} t={t}/>
+      <InputField label={t.chemistry} value={c} onChange={setC} max={100} t={t}/>
+      {valid&&pctVal!==null&&(
+        <>
+          <ResultCard value={pctVal} max={100} unit="%" badge={badge} badgeClass={bc} formula={t.cbseFormula} formulaLabel={t.formula} t={t}>
+            <div style={{background:"rgba(91,110,245,0.08)",borderRadius:8,padding:".5rem .7rem",fontSize:".78rem",color:"var(--text2)"}}>
+              Min. eligibility: <strong style={{color:"var(--accent2)"}}>45%</strong> in PCM for JEE / Engineering admissions
+            </div>
+            <div style={{marginTop:".6rem"}}>
+              <div className="stag" style={{marginBottom:".4rem"}}>{t.breakdown}</div>
+              <BRow label={t.maths} value={m+"/100"}/>
+              <BRow label={t.physics} value={p+"/100"}/>
+              <BRow label={t.chemistry} value={c+"/100"}/>
+            </div>
+          </ResultCard>
+          <ActionButtons resultText={"CBSE Engineering: "+pctVal.toFixed(2)+"% — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── MEDICAL NEET: Score/720, tiers >600 / 400-600 / <400 ── */
+function MedicalNEET({t}){
+  const[score,setScore]=useState("");
+  const valid=score!==""&&+score>=0&&+score<=720;
+  const n=+score;
+  let badge="",bc="";
+  if(valid){
+    if(n>600){badge=t.topCollege;bc="badge-green";}
+    else if(n>=400){badge=t.moderate;bc="badge-yellow";}
+    else{badge=t.low;bc="badge-red";}
+  }
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"NEET Medical",result:n,date:new Date().toLocaleString()}));
+  const tiers=[["600+","Top Government & Private Colleges","badge-green",n>600],["400 – 600","State / Private Colleges","badge-yellow",n>=400&&n<=600],["< 400","Management / Other Options","badge-red",n<400]];
+  return(
+    <div className="ain">
+      <InputField label={t.neetScore} value={score} onChange={setScore} max={720} t={t}/>
+      {valid&&(
+        <>
+          <ResultCard value={n} max={720} unit="" badge={badge} badgeClass={bc} t={t}>
+            <div style={{display:"grid",gap:".3rem"}}>
+              {tiers.map(([range,label,cl,active])=>(
+                <div key={range} style={{display:"flex",alignItems:"center",gap:".5rem",padding:".35rem .6rem",borderRadius:"8px",background:active?"rgba(255,255,255,0.05)":"transparent",border:active?"1px solid var(--border2)":"1px solid transparent"}}>
+                  <span className={"badge "+cl} style={{fontSize:".7rem",minWidth:72,justifyContent:"center"}}>{range}</span>
+                  <span style={{fontSize:".8rem",color:active?"var(--text)":"var(--text3)"}}>{label}</span>
+                  {active&&<span style={{marginLeft:"auto",fontSize:".7rem",color:"var(--accent2)"}}>◀ you</span>}
+                </div>
+              ))}
+            </div>
+          </ResultCard>
+          <ActionButtons resultText={"NEET Score: "+n+"/720 — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── NURSING: Standard (Bio+Phy+Chem)/300×100 OR Weighted Bio×0.5+Phy×0.25+Chem×0.25 ── */
+function Nursing({t}){
+  const[bio,setBio]=useState("");const[phy,setPhy]=useState("");const[chem,setChem]=useState("");
+  const[weighted,setWeighted]=useState(false);
+  const valid=bio!==""&&phy!==""&&chem!==""&&+bio>=0&&+bio<=100&&+phy>=0&&+phy<=100&&+chem>=0&&+chem<=100;
+  const result=valid?(weighted?(+bio*0.5+ +phy*0.25+ +chem*0.25):((+bio+ +phy+ +chem)/300)*100):null;
+  const[badge,bc]=result!==null?getBadge(result,t):["",""];
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"Nursing ("+(weighted?"Weighted":"Standard")+")",result,date:new Date().toLocaleString()}));
+  return(
+    <div className="ain">
+      <div style={{marginBottom:".85rem"}}>
+        <div className="stag" style={{marginBottom:".4rem"}}>{t.modeLabel}</div>
+        <div className="toggle-pill">
+          <button className={"tpbtn "+(!weighted?"active":"")} onClick={()=>setWeighted(false)}>{t.stdMode}</button>
+          <button className={"tpbtn "+(weighted?"active":"")} onClick={()=>setWeighted(true)}>{t.wtMode}</button>
+        </div>
+      </div>
+      <InputField label={t.biology} value={bio} onChange={setBio} max={100} t={t} hint={weighted?"(×0.5)":undefined}/>
+      <InputField label={t.physics} value={phy} onChange={setPhy} max={100} t={t} hint={weighted?"(×0.25)":undefined}/>
+      <InputField label={t.chemistry} value={chem} onChange={setChem} max={100} t={t} hint={weighted?"(×0.25)":undefined}/>
+      {valid&&result!==null&&(
+        <>
+          <ResultCard value={result} max={100} unit="%" badge={badge} badgeClass={bc}
+            formula={weighted?t.nursingWt:t.nursingStd} formulaLabel={t.formula} t={t}>
+            {weighted&&(
+              <>
+                <div className="stag" style={{marginBottom:".45rem"}}>{t.breakdown}</div>
+                <BRow label={t.biology+" ×0.5"} value={bio} contrib={(+bio*0.5).toFixed(2)}/>
+                <BRow label={t.physics+" ×0.25"} value={phy} contrib={(+phy*0.25).toFixed(2)}/>
+                <BRow label={t.chemistry+" ×0.25"} value={chem} contrib={(+chem*0.25).toFixed(2)}/>
+              </>
+            )}
+          </ResultCard>
+          <ActionButtons resultText={"Nursing: "+result.toFixed(2)+"% ("+(weighted?"Weighted":"Standard")+") — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── ARTS & SCIENCE: (Obtained/Total)×100 ── */
+function Arts({t}){
+  const[total,setTotal]=useState("");const[obtained,setObtained]=useState("");
+  const tNum=+total;const oNum=+obtained;
+  const valid=total!==""&&obtained!==""&&tNum>0&&oNum>=0&&oNum<=tNum;
+  const pctVal=valid?((oNum/tNum)*100):null;
+  const[badge,bc]=pctVal!==null?getBadge(pctVal,t):["",""];
+  const obtainedErr=obtained!==""&&total!==""&&oNum>tNum?t.eMax:null;
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"Arts & Science",result:pctVal,date:new Date().toLocaleString()}));
+  const inputStyle={background:"var(--bg3)",border:"1px solid var(--border2)",color:"var(--text)",fontFamily:"'DM Sans',sans-serif",fontSize:"1rem",padding:".75rem 1rem",borderRadius:"10px",width:"100%",outline:"none"};
+  return(
+    <div className="ain">
+      <div className="ig">
+        <label>{t.total}</label>
+        <input type="number" value={total} min={1} onChange={e=>setTotal(e.target.value)} placeholder="e.g. 600" style={inputStyle}/>
+      </div>
+      <div className="ig">
+        <label>{t.obtained}</label>
+        <input type="number" className={obtainedErr?"err":""} value={obtained} min={0} max={tNum||99999}
+          onChange={e=>setObtained(e.target.value)} placeholder="e.g. 520"
+          style={{...inputStyle,borderColor:obtainedErr?"var(--red)":"var(--border2)"}}/>
+        {obtainedErr&&<div className="errmsg">{obtainedErr}</div>}
+      </div>
+      {valid&&pctVal!==null&&(
+        <>
+          <ResultCard value={pctVal} max={100} unit="%" badge={badge} badgeClass={bc} formula={t.artsFormula} formulaLabel={t.formula} t={t}/>
+          <ActionButtons resultText={"Arts & Science: "+pctVal.toFixed(2)+"% — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── COMMERCE: Average=(Acc+Eco+Biz)/3, also shows % ── */
+function Commerce({t}){
+  const[acc,setAcc]=useState("");const[eco,setEco]=useState("");const[biz,setBiz]=useState("");
+  const valid=acc!==""&&eco!==""&&biz!==""&&+acc>=0&&+acc<=100&&+eco>=0&&+eco<=100&&+biz>=0&&+biz<=100;
+  const avgVal=valid?((+acc+ +eco+ +biz)/3):null;
+  const pctVal=valid?((+acc+ +eco+ +biz)/300)*100:null;
+  const[badge,bc]=avgVal!==null?getBadge(avgVal,t):["",""];
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"Commerce",result:avgVal,date:new Date().toLocaleString()}));
+  return(
+    <div className="ain">
+      <InputField label={t.accountancy} value={acc} onChange={setAcc} max={100} t={t}/>
+      <InputField label={t.economics} value={eco} onChange={setEco} max={100} t={t}/>
+      <InputField label={t.business} value={biz} onChange={setBiz} max={100} t={t}/>
+      {valid&&avgVal!==null&&(
+        <>
+          <ResultCard value={avgVal} max={100} unit="" badge={badge} badgeClass={bc} formula={t.commerceFormula} formulaLabel={t.formula} t={t}>
+            <div className="stag" style={{marginBottom:".45rem"}}>{t.breakdown}</div>
+            <BRow label={t.accountancy} value={acc+"/100"}/>
+            <BRow label={t.economics} value={eco+"/100"}/>
+            <BRow label={t.business} value={biz+"/100"}/>
+            <div style={{borderTop:"1px solid var(--border)",marginTop:".45rem",paddingTop:".45rem",fontSize:".8rem",display:"flex",justifyContent:"space-between"}}>
+              <span style={{color:"var(--text2)"}}>Percentage (÷300×100)</span>
+              <span style={{color:"var(--accent2)",fontWeight:600}}>{pctVal.toFixed(2)}%</span>
+            </div>
+          </ResultCard>
+          <ActionButtons resultText={"Commerce Average: "+avgVal.toFixed(2)+" — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── OVERALL 12th %: (Obtained/Max)×100 ── */
+function OverallPct({t}){
+  const[obt,setObt]=useState("");const[mx,setMx]=useState("");
+  const valid=obt!==""&&mx!==""&&+mx>0&&+obt>=0&&+obt<=+mx;
+  const pctVal=valid?((+obt/+mx)*100):null;
+  const[badge,bc]=pctVal!==null?getBadge(pctVal,t):["",""];
+  const err=obt!==""&&mx!==""&&+obt>+mx?t.eMax:null;
+  const save=()=>localStorage.setItem("cutoff_last",JSON.stringify({type:"12th Overall %",result:pctVal,date:new Date().toLocaleString()}));
+  const inputStyle={background:"var(--bg3)",border:"1px solid var(--border2)",color:"var(--text)",fontFamily:"'DM Sans',sans-serif",fontSize:"1rem",padding:".75rem 1rem",borderRadius:"10px",width:"100%",outline:"none"};
+  return(
+    <div className="ain">
+      <div className="ig">
+        <label>{t.overallObtained}</label>
+        <input type="number" value={obt} min={0} onChange={e=>setObt(e.target.value)} placeholder="e.g. 520" style={inputStyle}/>
+      </div>
+      <div className="ig">
+        <label>{t.overallMax}</label>
+        <input type="number" value={mx} min={1} onChange={e=>setMx(e.target.value)} placeholder="e.g. 600"
+          style={{...inputStyle,borderColor:err?"var(--red)":"var(--border2)"}}/>
+        {err&&<div className="errmsg">{err}</div>}
+      </div>
+      {valid&&pctVal!==null&&(
+        <>
+          <ResultCard value={pctVal} max={100} unit="%" badge={badge} badgeClass={bc} formula={t.overallFormula} formulaLabel={t.formula} t={t}/>
+          <ActionButtons resultText={"12th Overall: "+pctVal.toFixed(2)+"% — "+badge} t={t} onSave={save}/>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Header({lang,setLang,t}){
+  return(
+    <header style={{padding:".9rem 1.25rem",display:"flex",alignItems:"center",justifyContent:"space-between",borderBottom:"1px solid var(--border)",background:"rgba(8,13,26,0.85)",backdropFilter:"blur(18px)",position:"sticky",top:0,zIndex:100}}>
+      <div style={{display:"flex",alignItems:"center",gap:".55rem"}}>
+        <div style={{width:30,height:30,borderRadius:8,background:"linear-gradient(135deg,#5b6ef5,#818cf8)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".95rem"}}>🚀</div>
+        <span style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:".88rem",letterSpacing:"-.01em"}}>{t.appName}</span>
+      </div>
+      <div className="ltog">
+        <button className={"lbtn "+(lang==="en"?"active":"")} onClick={()=>setLang("en")}>EN</button>
+        <button className={"lbtn "+(lang==="ta"?"active":"")} onClick={()=>setLang("ta")}>தமிழ்</button>
+      </div>
+    </header>
+  );
+}
+
+function PrevResult({t}){
+  const[data,setData]=useState(()=>JSON.parse(localStorage.getItem("cutoff_last")||"null"));
+  if(!data)return null;
+  return(
+    <div className="card" style={{marginBottom:"1.25rem",background:"rgba(91,110,245,0.055)",border:"1px solid rgba(91,110,245,0.18)"}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:".4rem"}}>
+        <span className="stag">{t.prevResult}</span>
+        <button onClick={()=>{localStorage.removeItem("cutoff_last");setData(null);}} style={{background:"none",color:"var(--text3)",fontSize:".75rem",cursor:"pointer",lineHeight:1}}>✕</button>
+      </div>
+      <div style={{fontSize:".88rem"}}>
+        <span style={{color:"var(--accent2)",fontWeight:600}}>{data.type}:</span>
+        {" "}<span style={{fontWeight:700}}>{typeof data.result==="number"?data.result.toFixed(2):"--"}</span>
+        <span style={{color:"var(--text3)",marginLeft:".45rem",fontSize:".75rem"}}>{data.date}</span>
+      </div>
+    </div>
+  );
+}
+
+function Home({onStart,t}){
+  const[board,setBoard]=useState("");const[stream,setStream]=useState("");
+  const streams=["engineering","medical","nursing","arts","commerce"];
+  const can=board&&stream;
+  return(
+    <div style={{maxWidth:480,margin:"0 auto",padding:"1.4rem 1rem"}}>
+      <PrevResult t={t}/>
+      <div style={{textAlign:"center",marginBottom:"1.75rem",animation:"fsu .5s ease"}}>
+        <div style={{fontSize:"3rem",marginBottom:".8rem"}}>🚀</div>
+        <h1 style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(1.45rem,5vw,1.9rem)",lineHeight:1.2,letterSpacing:"-.025em",marginBottom:".4rem"}}>{t.title}</h1>
+        <p style={{color:"var(--text2)",fontSize:".88rem"}}>{t.subtitle}</p>
+      </div>
+      <div className="card" style={{marginBottom:".9rem"}}>
+        <div className="stag">{t.selectBoard}</div>
+        <select value={board} onChange={e=>{setBoard(e.target.value);setStream("");}}>
+          <option value="">— {t.selectBoard} —</option>
+          <option value="tn">{t.boards.tn}</option>
+          <option value="cbse">{t.boards.cbse}</option>
+        </select>
+      </div>
+      {board&&(
+        <div className="afi" style={{marginBottom:"1rem"}}>
+          <div className="card" style={{padding:"1rem"}}>
+            <div className="stag" style={{marginBottom:".7rem"}}>{t.selectStream}</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(120px,1fr))",gap:".55rem"}}>
+              {streams.map(s=>{
+                const m=META[s];
+                return(
+                  <div key={s} className={"socard "+(stream===s?"sel":"")}
+                    onClick={()=>setStream(s)}
+                    style={stream===s?{borderColor:m.color,background:m.bg}:{}}>
+                    <div style={{fontSize:"1.5rem",marginBottom:".35rem"}}>{m.icon}</div>
+                    <div style={{fontSize:".76rem",fontWeight:600,color:stream===s?m.color:"var(--text2)"}}>{t.streams[s]}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+      <button className="btn-primary" disabled={!can}
+        style={{opacity:can?1:.38,cursor:can?"pointer":"not-allowed"}}
+        onClick={()=>can&&onStart(board,stream)}>
+        {t.start} →
+      </button>
+      <div style={{display:"flex",flexWrap:"wrap",gap:".45rem",marginTop:"1.3rem",justifyContent:"center"}}>
+        {t.features.map(f=><span key={f} className="badge badge-purple" style={{fontSize:".7rem"}}>{f}</span>)}
+      </div>
+    </div>
+  );
+}
+
+function Calculator({board,stream,onBack,t}){
+  const meta=META[stream];
+  const[showOverall,setShowOverall]=useState(false);
+  const renderCalc=()=>{
+    if(stream==="engineering")return board==="tn"?<EngineeringTN t={t}/>:<EngineeringCBSE t={t}/>;
+    if(stream==="medical")return<MedicalNEET t={t}/>;
+    if(stream==="nursing")return<Nursing t={t}/>;
+    if(stream==="arts")return<Arts t={t}/>;
+    if(stream==="commerce")return<Commerce t={t}/>;
+    return null;
+  };
+  return(
+    <div style={{maxWidth:520,margin:"0 auto",padding:"1.4rem 1rem"}}>
+      <button className="btn-secondary" onClick={onBack} style={{marginBottom:"1.1rem"}}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"/></svg>
+        {t.back}
+      </button>
+      <div className="card" style={{marginBottom:"1.1rem"}}>
+        <div style={{display:"flex",alignItems:"center",gap:".9rem"}}>
+          <div className="si" style={{background:meta.bg}}><span>{meta.icon}</span></div>
+          <div>
+            <div className="stag">{board==="tn"?t.boards.tn:t.boards.cbse}</div>
+            <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.25rem",letterSpacing:"-.015em"}}>{t.streams[stream]}</h2>
+          </div>
+        </div>
+        <div className="divider"/>
+        <div style={{background:"var(--bg3)",borderRadius:"8px",padding:".6rem .8rem",fontSize:".78rem",color:"var(--text2)",display:"flex",gap:".45rem",alignItems:"flex-start"}}>
+          <span style={{fontSize:".85rem"}}>💡</span>
+          <div><strong style={{color:"var(--accent2)"}}>{t.whatIf}:</strong> {t.whatIfHint}</div>
+        </div>
+      </div>
+      <div className="card">{renderCalc()}</div>
+      <div style={{marginTop:"1rem"}}>
+        <button className="btn-secondary" style={{width:"100%",justifyContent:"center"}}
+          onClick={()=>setShowOverall(v=>!v)}>
+          {showOverall?"▲":"▼"} {t.overallPct}
+        </button>
+        {showOverall&&<div className="card" style={{marginTop:".6rem"}}><OverallPct t={t}/></div>}
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const[lang,setLang]=useState(()=>localStorage.getItem("cutoff_lang")||"en");
+  const[screen,setScreen]=useState("home");
+  const[board,setBoard]=useState("");const[stream,setStream]=useState("");
+  const t=T[lang];
+  useEffect(()=>{localStorage.setItem("cutoff_lang",lang);},[lang]);
+  const handleStart=(b,s)=>{setBoard(b);setStream(s);setScreen("calc");};
+  const handleBack=()=>setScreen("home");
+  return(
+    <>
+      <Header lang={lang} setLang={setLang} t={t}/>
+      <main>
+        {screen==="home"?<Home onStart={handleStart} t={t}/>:<Calculator board={board} stream={stream} onBack={handleBack} t={t}/>}
+      </main>
+      <footer style={{textAlign:"center",padding:"1.75rem 1rem",color:"var(--text3)",fontSize:".78rem",borderTop:"1px solid var(--border)",marginTop:"2.5rem"}}>
+        <div>Built for students across India 🇮🇳</div>
+        <div style={{marginTop:".25rem"}}>TNEA • NEET • CBSE • Tamil Nadu State Board</div>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
